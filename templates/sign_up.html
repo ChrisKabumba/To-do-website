@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% from 'bootstrap/wtf.html' import quick_form %}
+{% block title %}Sign up{% endblock %}
+
+{% block content %}
+
+<h1>Sign up</h1>
+{% with messages = get_flashed_messages(with_categories=True) %}
+    {% for (cat, msg) in messages %}
+    <div class="row flash-{{ cat }}"><p class="flash">{{ msg }}</p></div>
+    {% endfor %}
+{% endwith %}
+
+{{ quick_form(form) }}
+
+{% endblock %}

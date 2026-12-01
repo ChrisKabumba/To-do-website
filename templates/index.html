@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from 'bootstrap/wtf.html' import quick_form %}
+{% block title %}Todo app{% endblock %}
+
+{% block content %}
+<div class="row">
+  <h2>To-dos:</h2>
+    {% if not current_user.tasks %}
+    <p>You have no <i>to-do.</i>😀</p>
+    {% endif %}
+    {% for task in current_user.tasks %}
+    <ul>
+      <li>
+        <p><i>{{ task.description }}</i> due on {{ task.date }} | Completed: {% if task.completed %}💯{% else %}👎{%endif%} | <a href="{{ url_for('delete_task', task_id=task.id) }}">❌</a></p>
+      </li>
+    </ul>
+    {% endfor %}
+</div>
+
+<div class="row">
+<h2>Add a to-do</h2>
+{{ quick_form(form) }}
+</div>
+
+{% endblock %}

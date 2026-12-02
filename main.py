@@ -89,7 +89,7 @@ def sign_out():
 @app.route('/delete-task/<int:task_id>')
 @login_required
 def delete_task(task_id):
-    task = db.get_or_404(Task, int(task_id))
+    task = db.get_or_404(Task, task_id)
     db.session.delete(task)
     db.session.commit()
     return redirect(url_for('index'))
